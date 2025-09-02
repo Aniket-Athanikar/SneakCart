@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+    <title>Check Out</title>
+</head>
+<body>
+    <nav>
+        <h1>FastCart</h1>
+        <div class="links">
+            <a href="/home"><img src="/static/img/home.png" alt="Home"></a>
+            <a href="/cart"><img src="/static/img/cart4.PNG" alt="My Cart"></a>
+            <a href="/order"><img src="/static/img/user.PNG" alt="Orders"></a>
+        </div>    
+    </nav>
+
+    <div class="container cart-page">
+        <h2>MY SHOPPING CART</h2>
+
+        <div class="cart-layout">
+            <div class="cart-items">
+                {% if cart %}
+                    {% for item in cart %}
+                        <div class="cart-item">
+                            <img src="{{ item['image_url'] }}" alt="{{ item['name'] }}" class="cart-img">
+                            <div class="item-info">
+                                <h3>{{ item["name"] }}</h3>
+                                <p>Brand: {{ item["brand"] }}</p>
+                                <p>Size: {{ item["size"] }}</p>
+                                <p>Quantity:{{ item["quantity"] }}</p>
+                                <!-- <p type="hidden">{{ item["id"] }}</p> -->
+                                <p class="new-price">Price: ₹{{ item["price"] }}</p>
+                                <p class="new-price">Total: ₹{{ item["price"]* item["quantity"]}}</p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p>Your cart is empty.</p>
+                {% endif %}
+            </div>
+            <div class="order-summary">
+                <b><p class="free-shipping">You’ve earned free shipping</p> </b>
+                <p class="returns">Free returns on all qualifying orders</p>
+                <div class="summary-details">
+                    <p>Subtotal: ₹ {{ total }}</p>
+                    <p>Shipping: Free</p>
+                    <p class="grand-total">Grand Total: ₹{{ total }}</p>
+                    <form action="/order" method="post">
+                        <button type="submit" class="btn">Order Now</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

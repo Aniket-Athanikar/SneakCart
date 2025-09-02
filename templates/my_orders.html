@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+    <title>My Orders</title>
+</head>
+<body>
+    <nav class="navbar">
+        <h1 class="logo">SneakCart</h1>
+        <div class="nav-links">
+            <a href="/home"><img src="static/img/home.png" alt="Home"></a>
+            <a href="/cart"><img src="static/img/cart4.PNG" alt="My Cart"></a>
+            <a href="/my_orders"><img src="static/img/user.PNG" alt="Orders"></a>
+        </div>    
+    </nav>
+
+    <main class="orders-page">
+        <h2 class="page-title">Find My Order</h2>
+
+        <form method="post" action="/my_orders" class="order-form">
+            <label for="order_id">Enter Order ID:</label>
+            <input type="number" id="order_id" name="order_id" required>
+            <button type="submit">Search</button>
+        </form>
+
+        <hr class="divider">
+
+        {% if order %}
+            <div class="order-card">
+                <h3 class="order-title">Order Details for ID: {{ order["order_id"] }}</h3>
+                <p class="p">Customer: {{ order["username"] }}</p>
+                <p>Email: {{ order["email"] }}</p>
+                <p>Phone: {{ order["phone"] }}</p>
+                <p>Address: {{ order["address"] }}</p>
+
+                <h4 class="items-title">Items:</h4>
+                <ul class="order-items">
+                    {% for item in order["price"]["order_items"] %}
+                        <li class="order-item">
+                            {{ item["name"] }} - 
+                            Size: {{ item["size"] }} - 
+                            Qty: {{ item["quantity"] }} - 
+                            ₹{{ item["price"] }}
+                        </li>
+                    {% endfor %}
+                </ul>
+
+                <p class="order-total"><strong>Total: ₹{{ order["price"]["total"] }}</strong></p>
+            </div>
+        {% elif order_id %}
+            <p class="no-order">No order found with ID {{ order_id }}</p>
+        {% else %}
+            <p class="no-order">No orders yet.</p>
+        {% endif %}
+    </main>
+</body>
+</html>

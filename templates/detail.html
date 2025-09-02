@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+    <title>Items Description</title>
+</head>
+<body style="background-color: #e7e3dc;">
+   
+    <nav>
+        <h1>SneakCart</h1>
+        <div class="links">
+            <a href="/home"><img src="/static/img/home.png" alt="Home"></a>
+            <a href="/cart"><img src="/static/img/cart4.PNG" alt="My Cart"></a>
+        </div> 
+    </nav>
+
+    <div class="item-detail">     
+        <img src="{{ item['img_url'] }}" alt="{{ item['name'] }}">
+        <div class="details">
+            <h1>{{ item["name"] }}</h1>
+            <p>Brand: {{ item["brand"] }}</p>
+            <p style="color: rgb(195, 6, 6);">Price: ₹{{ item["price"] }}</p><hr>
+            
+            <form class="detail_form" action="/add_to_cart/{{ item['id'] }}" method="post">
+                <div class="form-row">
+                    <div>
+                        <label for="size">Size:</label>
+                        <select name="size" id="size" required>
+                            {% for s in range(3, 11) %}
+                                <option value="{{ s }}">UK {{ s }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div>
+                        <label for="qty">Qty:</label>
+                        <input type="number" id="qty" class="qty" name="qty" value="1" min="1" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn">Add to Cart</button>
+            </form><hr>
+
+            <div class="product-info">
+                <div class="section">
+                    <p class="highlight">This item qualifies for free shipping!</p>
+                    <p class="p">Free returns on all qualifying orders.</p>
+                </div><hr>
+
+                <div class="section">
+                    <h2>Description</h2>
+                    <p class="p">{{ item["desc"] }}</p>
+                </div>
+
+                <div class="return">
+                    <h2>Shipping and Returns</h2>
+                    <p class="p">Free return on all qualifying orders within 10 days of your order delivery date. 
+                    Visit our Return Policy for more information.</p>
+                    <p class="p">For any queries, please contact Customer Service on email at mailto:customercareindia@sneakcart.com or send us a "Hi" on WhatsApp at 9970751700.
+                    </p>
+                </div><hr>
+                <div class="review">
+                    <h2>Customer Reviews</h2>
+
+                    <div class="view_one">
+                        <h5>Rohit Nikam</h5>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                        <p>Great quality shoes! Very comfortable and stylish. Worth the price.</p>
+                    </div>
+
+                    <div class="view_one">
+                        <h5>Priya Sharma</h5>
+                        <div class="stars">⭐⭐⭐⭐</div>
+                        <p>Perfect fit and fast delivery. The packaging was also premium. Highly recommended!</p>
+                    </div>
+
+                    <div class="view_one">
+                        <h5>Aditya Patil</h5>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                        <p>I’ve been using them for 2 weeks now, and they still look brand new. Amazing durability.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <section class="extra-info">
+    <div class="product-story"><hr>
+        <h2>PRODUCT STORY</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Veniam placeat modi facere, quas officia omnis eos? Voluptas ipsam odit error neque laboriosam! Excepturi asperiores sapiente minima distinctio reprehenderit. Ad culpa atque architecto nostrum voluptates velit, saepe cum quod ab soluta suscipit quo quibusdam maiores magnam.</p>
+    </div>
+
+    <div class="columns">
+        
+        <div class="col">
+            <h2>FEATURES & BENEFITS</h2>
+            <ul>
+                <li><strong>ORTHOLITE®:</strong> Provides step-in comfort and long-lasting cushioning</li>
+            </ul>
+        </div>
+
+        <div class="col">
+            <h2>DETAILS</h2>
+            <ul>
+                <li>Leather base</li>
+                <li>Suede Formstrip, T-toe and heel overlay</li>
+                <li>Synthetic tongue, eyestay and quarter panel underlay</li>
+                <li>Debossed {{ item["brand"] }} branding on tongue</li>
+                <li>Printed {{ item["brand"] }} branding on quarter panel flap</li>
+                <li>Screen printed {{ item["brand"] }} branding on FOT</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="columns">
+        <div class="col">
+            <h2>Manufacturer's Address</h2>
+            <p>
+                SNEAKCART FOOTWEAR PRIVATE LTD.<br>
+                Sangli, Maharashtra<br>
+                Chhatrapati Shivaji Maharaj Road,<br>
+                Mangalwar Peth, Miraj 416410
+            </p>
+        </div>
+        <div class="col">
+            <h2>Country of Origin</h2>
+            <p>India</p>
+        </div>
+    </div><hr>
+    </section>
+
+</body>
+</html>

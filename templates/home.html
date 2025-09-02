@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SneakCart - Home</title>
+
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+</head>
+<body>
+
+  <nav>
+    <h1><img src="static/img/logo2.PNG" alt="My Cart"></h1>
+    <div class="links">
+      <input type="search" class="search" id="search" placeholder="Search here...">
+      <a href="/new">New</a>
+      <a href="/men">Men</a>
+      <a href="/women">Women</a>
+      <a href="/sports">Sports</a>
+      <a href="/kids">Kids</a>
+      <a href="/about">About</a>
+      <a href="/cart"><img src="static/img/cart4.PNG" alt="My Cart"></a>
+      <a href="/my_orders"><img src="static/img/user.PNG" alt="Orders"></a>
+    </div>    
+  </nav>
+
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h2>The Future of Sneakers</h2>
+      <p>Step into style with our latest collection</p>
+      <!-- Optional buttons 
+      <a href="/men">Shop Men</a>
+      <a href="/women">Shop Women</a> -->
+    </div>
+  </section>
+
+  <div class="swiper mySwiper">
+    <div class="swiper-wrapper">
+      {% for item in item_list %}
+      <div class="swiper-slide">
+        <div class="card">
+          <a href="/items/{{ item.id }}">
+            <img src="{{ item['image_url'] }}" alt="{{ item['name'] }}">
+            <h3>{{ item.name }} ({{ item.brand }})</h3>
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-pagination"></div>
+  </div>
+
+  <section class="bg">
+    <div class="banner">
+      <div class="banner-text">
+        <h2>MAKE WAY FOR NEW DRIP</h2>
+        <p>EXPLORE THE SEASON’S NEW STYLES</p>
+        <br>
+        <img src="/static/img/bg1.png" alt="banner">
+      </div>
+    </div>
+
+    <div class="banner-text"> 
+      <h2>UNLOCK YOUR FASHION</h2>
+      <p>EXPLORE THE LATEST GEN Z STYLE</p>
+      <br>
+    </div>
+
+    <div class="grid">
+      <img src="/static/img/model_1.jpg" alt="Model 1">
+      <img src="/static/img/model_2.jpg" alt="Model 2">
+      <img src="/static/img/model_3.jpg" alt="Model 3">
+      <img src="/static/img/model_4.jpg" alt="Model 4">
+    </div>
+  </section><br>
+
+  <footer class="footer">
+    <div class="footer-container">
+      
+      <div class="footer-col">
+        <h3>SUPPORT</h3>
+        <ul>
+          <li><a href="#">Contact us</a></li>
+          <li><a href="#">Promotions & Sale</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Shoe Care</a></li>
+          <li><a href="#">Tech Glossary</a></li>
+          <li><a href="#">Initiate Return / Exchange</a></li>
+          <li><a href="#">Sneakers</a></li>
+          <li><a href="#">Nitro</a></li>
+          <li><a href="#">Cookie Settings</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>INFO</h3>
+        <ul>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">My Account</a></li>
+          <li><a href="#">Exchange & Return Policy</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Shoes</a></li>
+          <li><a href="#">Running Shoes</a></li>
+          <li><a href="#">Sitemap</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>ABOUT</h3>
+        <ul>
+          <li><a href="#">GO WILD</a></li>
+          <li><a href="#">Company</a></li>
+          <li><a href="#">Corporate News</a></li>
+          <li><a href="#">Press Center</a></li>
+          <li><a href="#">Investors</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Store Locator</a></li>
+          <li><a href="#">Articles</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>STAY UP TO DATE</h3>
+        <div class="social-icons">
+          <a href="#"><img src="/static/img/youtube.png" alt="YouTube"></a>
+          <a href="#"><img src="/static/img/x.png" alt="Twitter"></a>
+          <a href="#"><img src="/static/img/pinterest.png" alt="Pinterest"></a>
+          <a href="#"><img src="/static/img/instagram.png" alt="Instagram"></a>
+          <a href="#"><img src="/static/img/facebook.png" alt="Facebook"></a>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© SneakCart, 2025. ALL RIGHTS RESERVED.</p>
+            <p><a href="#">IMPRINT AND LEGAL DATA</a></p><br>
+            <img src="static/img/india.PNG" alt="">
+        </div>
+      </div>
+    </div><hr>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    var swiper = new Swiper(".mySwiper", {
+      slidesPerView: 4,       
+      spaceBetween: 20,      
+      loop: true,             
+      pagination: {
+        el: ".swiper-pagination",
+        clickable: true,
+      },
+      navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
+      },
+      autoplay: {
+        delay: 3000,  
+        disableOnInteraction: false,
+      },
+      breakpoints: {
+        320: { slidesPerView: 1 },
+        640: { slidesPerView: 2 },
+        1024: { slidesPerView: 4 }
+      }
+    });
+  </script>
+</body>
+</html>
